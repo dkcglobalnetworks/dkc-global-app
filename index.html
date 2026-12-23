@@ -5,21 +5,48 @@
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff;padding-bottom:70px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;position:sticky;top:0;background:#0f0f0f;z-index:9}
 .logo{font-size:20px;font-weight:bold}.logo span{background:red;padding:2px 7px;border-radius:6px}.icons{font-size:20px;letter-spacing:14px}
-.chips{display:flex;gap:8px;overflow:auto;padding:8px 12px}.chip{background:#272727;padding:7px 12px;border-radius:8px;white-space:nowrap}.chip.on{background:#fff;color:#000}
-.card{margin:0 8px 20px}iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:12px;background:#000;pointer-events:none;display:block}
-.info{display:flex;gap:12px;padding:10px 4px}.ava{width:40px;height:40px;border-radius:50%;background:#2563eb;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0}
-h3{margin:0 0 4px;font-size:16px}p{margin:0;color:#aaa;font-size:13px}
+.chips{display:flex;gap:8px;overflow:auto;padding:8px 12px;position:sticky;top:52px;background:#0f0f0f;z-index:8}
+.chip{background:#272727;padding:7px 14px;border-radius:8px;white-space:nowrap;border:0;color:#fff}.chip.on{background:#fff;color:#000}
+.card{margin:0 8px 20px}iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;pointer-events:none;display:block}
+.info{display:flex;gap:12px;padding:10px 4px}.ava{width:40px;height:40px;border-radius:50%;background:#16a34a;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0}
+h3{margin:0 0 4px;font-size:16px;line-height:1.3}p{margin:0;color:#aaa;font-size:13px}
+.news{margin:0 12px}.ncard{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #272727;color:#fff;text-decoration:none;align-items:center}
+.ncard img{width:120px;height:75px;object-fit:cover;border-radius:10px;background:#272727;flex-shrink:0}
+.ncard img.song{width:70px;height:70px;border-radius:8px}
+.src{color:#22c55e;font-size:12px;font-weight:bold;text-transform:uppercase}.play{margin-left:auto;background:red;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#0f0f0f;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #272727;font-size:11px;text-align:center;z-index:9}.plus{font-size:24px;line-height:16px}
-@media (orientation:landscape){.card{margin:0 0 16px}iframe{width:100vw;height:calc(100vh - 60px);aspect-ratio:auto;border-radius:0}.top,.chips,.bottom{display:none}body{padding-bottom:0}}
+@media (orientation:landscape){iframe{width:100vw;height:calc(100vh - 60px);aspect-ratio:auto;border-radius:0}.card{margin:0}}
 </style></head><body>
 <div class="top"><div class="logo"><span>▶</span> DKC GLOBAL</div><div class="icons">⌕ 🔔 👤</div></div>
-<div class="chips"><div class="chip on">All</div><div class="chip">Music</div><div class="chip">News</div><div class="chip">Live</div><div class="chip">Comedy</div><div class="chip">Sports</div></div>
-
-<div class="card"><iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=aqz-KE-bpKQ&rel=0" allow="autoplay"></iframe><div class="info"><div class="ava">D</div><div><h3>Big Buck Bunny - Full Movie</h3><p>DKC GLOBAL • 1.2M views • 2 days ago</p></div></div></div>
-
-<div class="card"><iframe src="https://www.youtube.com/embed/eRsGy_F2cvQ?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=eRsGy_F2cvQ&rel=0" allow="autoplay"></iframe><div class="info"><div class="ava">D</div><div><h3>Sintel - Fantasy Short Film</h3><p>DKC GLOBAL • 856K views • 5 hours ago</p></div></div></div>
-
-<div class="card"><iframe src="https://www.youtube.com/embed/R6MlUcmOul8?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=R6MlUcmOul8&rel=0" allow="autoplay"></iframe><div class="info"><div class="ava">D</div><div><h3>Tears of Steel - Sci-Fi Movie</h3><p>DKC GLOBAL • 2.4M views • 1 week ago</p></div></div></div>
-
-<div class="bottom"><div>⌂<br>Home</div><div>▶<br>Shorts</div><div class="plus">⊕</div><div>▣<br>Subs</div><div>👤<br>You</div></div>
+<div class="chips" id="chips"></div>
+<div class="card"><iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=aqz-KE-bpKQ&rel=0" allow="autoplay"></iframe>
+<div class="info"><div class="ava">D</div><div><h3>DKC GLOBAL - Kenya, Africa & World</h3><p>DKC GLOBAL • Trending now</p></div></div></div>
+<div class="news"><h2 id="title">New Songs</h2><div id="list">Loading...</div></div>
+<div class="bottom"><div>⌂<br>Home</div><div>▶<br>Shorts</div><div class="plus">⊕</div><div>🎵<br>Music</div><div>👤<br>You</div></div>
+<script>
+const FEEDS={
+'New Songs':[],
+Kenya:['https://www.capitalfm.co.ke/news/feed/','https://www.standardmedia.co.ke/rss/headlines.php'],
+Africa:['https://feeds.bbci.co.uk/news/world/africa/rss.xml'],
+World:['https://feeds.bbci.co.uk/news/world/rss.xml'],
+Sports:['https://feeds.bbci.co.uk/sport/rss.xml'],
+Business:['https://feeds.bbci.co.uk/news/business/rss.xml']
+};
+const chips=document.getElementById('chips'),list=document.getElementById('list'),title=document.getElementById('title');
+Object.keys(FEEDS).forEach((k,i)=>{let b=document.createElement('button');b.className='chip'+(i==0?' on':'');b.innerText=k;b.onclick=()=>{document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');load(k)};chips.appendChild(b)});
+async function loadSongs(){
+title.innerText='🎵 New Songs Released - Kenya';list.innerHTML='Loading new songs...';
+try{
+let r=await fetch('https://rss.applemarketingtools.com/api/v2/ke/music/most-played/25/songs.json');let d=await r.json();let songs=d.feed.results;
+list.innerHTML=songs.map((s,i)=>`<a class="ncard" target="_blank" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.artistName+' '+s.name)}"><img class="song" src="${s.artworkUrl100}"><div><div class="src">#${i+1} New Song</div><h3>${s.name}</h3><p>${s.artistName}</p></div><div class="play">▶</div></a>`).join('');
+}catch(e){list.innerHTML='Songs failed to load. Refresh.'}
+}
+async function load(cat){
+if(cat=='New Songs')return loadSongs();
+title.innerText=cat+' News';list.innerHTML='Loading latest...';let all=[];
+for(let url of FEEDS[cat]){try{let r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url));let d=await r.json();if(d.items)all=all.concat(d.items.map(i=>({...i,source:d.feed.title||cat})))}catch(e){}}
+list.innerHTML=all.length?all.slice(0,20).map(i=>`<a class="ncard" href="${i.link}" target="_blank"><img src="${i.thumbnail||i.enclosure?.link||'https://picsum.photos/seed/'+encodeURIComponent(i.title)+'/240/150'}"><div><div class="src">${i.source}</div><h3>${i.title}</h3><p>${new Date(i.pubDate).toLocaleString()}</p></div></a>`).join(''):'No news loaded. Refresh.';
+}
+load('New Songs');
+</script>
 </body></html>

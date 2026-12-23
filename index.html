@@ -357,4 +357,17 @@ for(var i=0;i<10;i++)h+='<div class="news"><small>BBC WORLD</small><div><strong>
 el('newsbox').innerHTML=h;}).catch(function(){el('newsbox').innerHTML='<div class="news">News will load with internet</div>';});}
 draw();drawShortsReels();drawHistory();drawNotifs();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script></body></html><style>
+body{font-size:13px!important}
+.logo{font-size:14px!important;display:flex;align-items:center;gap:7px}
+.logo img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+h1{font-size:18px!important}h2{font-size:16px!important}h3{font-size:13px!important}
+p{font-size:12px!important}button{font-size:12px!important}
+.chips button{font-size:12px!important;padding:6px 11px!important}
+#vtitle{font-size:15px!important}.searchbtn{font-size:20px!important}
+.card{margin-bottom:18px!important}
+nav,.bottom{font-size:10px!important}
+</style>
+<script>
+document.querySelector('.logo').innerHTML='<img src="IMG-20261223-WA0098.jpg"> DKC GLOBAL';
+</script>

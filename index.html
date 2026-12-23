@@ -1,66 +1,46 @@
-<!DOCTYPE html>
-<html><head>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DKC GLOBAL</title>
+<title>DKC GLOBAL TV</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;background:#0b0b0f;color:#fff;margin:0;padding-bottom:75px}
-header{position:sticky;top:0;background:#0b0b0f;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;z-index:9}
-.logo{font-size:24px;font-weight:900}.logo span{color:#e50914}
-.hero{height:340px;background:linear-gradient(to top,#0b0b0f,transparent),linear-gradient(135deg,#e50914,#3b0764);display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
-.hero h1{font-size:42px;margin:6px 0}.tag{color:#f5c542;font-weight:bold}
-.play{background:#fff;color:#000;border:0;padding:13px 24px;border-radius:8px;font-size:17px;font-weight:bold;width:150px}
-h2{margin:24px 16px 10px;font-size:21px}
-.row{display:flex;gap:12px;overflow-x:auto;padding:0 16px 8px}
-.card{min-width:150px}.thumb{height:210px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(160deg,#e50914,#111827)}
-.card:nth-child(2) .thumb{background:linear-gradient(160deg,#7c3aed,#111827)}
-.card:nth-child(3) .thumb{background:linear-gradient(160deg,#f59e0b,#111827)}
-.card:nth-child(4) .thumb{background:linear-gradient(160deg,#059669,#111827)}
-.card p{margin:8px 2px;font-weight:bold}.card small{color:#aaa}
-.wide{min-width:240px}.wide .thumb{height:135px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#15151c;display:flex;justify-content:space-around;padding:12px 0;font-size:12px;text-align:center}
-nav b{color:#e50914;font-size:20px;display:block}
-.wa{position:fixed;right:16px;bottom:88px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none}
+body{font-family:Arial;background:#0b0b0f;color:#fff;margin:0;padding-bottom:80px}
+header{position:sticky;top:0;background:#0b0b0f;display:flex;justify-content:space-between;padding:14px 16px}
+.logo{font-size:23px;font-weight:900}.logo span{color:#e50914}.live{background:#e50914;padding:5px 10px;border-radius:6px;font-weight:bold}
+.ticker{background:#e50914;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold}.ticker div{display:inline-block;animation:m 50s linear infinite}
+@keyframes m{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+.search{width:calc(100% - 32px);margin:14px 16px;padding:14px;border-radius:25px;border:0}
+video{width:100%;aspect-ratio:16/9;background:#000}#title{padding:13px 16px 0;font-size:22px;font-weight:bold}#sub{padding:4px 16px;color:#aaa}
+.actions{display:flex;gap:8px;padding:12px 16px}.actions button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:bold}
+h2{margin:24px 16px 10px}.row{display:flex;gap:12px;overflow-x:auto;padding:0 16px}
+.card{min-width:155px}.thumb{height:205px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(160deg,#e50914,#111)}
+.card p{font-weight:bold}.card small{color:#aaa}
+.news,.song,.box{background:#17171f;margin:10px 16px;padding:16px;border-radius:14px}.news{border-left:5px solid #e50914}.news small{color:#f5c542;font-weight:bold}
+.song{display:flex;justify-content:space-between}.song b{color:#e50914;font-size:24px}audio{width:calc(100% - 32px);margin:10px 16px}
+input,textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:0;box-sizing:border-box}
+.red{background:#e50914;color:#fff;border:0;padding:14px;width:100%;border-radius:10px;font-weight:bold}
+footer{padding:25px;color:#aaa;text-align:center}footer a{color:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;background:#15151c;display:flex;justify-content:space-around;padding:10px 0;font-size:12px;text-align:center}nav b{color:#e50914;font-size:20px;display:block}
+.wa{position:fixed;right:16px;bottom:100px;background:#25D366;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;text-decoration:none}
 </style></head><body>
-<header><div class="logo">DKC <span>GLOBAL</span></div><div>🔍 &nbsp; 🔔</div></header>
-
-<section class="hero">
-<div class="tag">#1 ON DKC GLOBAL</div>
-<h1>DKC Originals</h1>
-<p>Music • Videos • Episodes • Learn</p>
-<button class="play">▶ Play</button>
-</section>
-
-<h2>🔥 Trending Now</h2>
-<div class="row">
-<div class="card"><div class="thumb">🎵</div><p>Top Music</p><small>DKC Music</small></div>
-<div class="card"><div class="thumb">🎬</div><p>New Videos</p><small>Watch now</small></div>
-<div class="card"><div class="thumb">📺</div><p>Episodes</p><small>Season 1</small></div>
-<div class="card"><div class="thumb">📚</div><p>Learn</p><small>New lessons</small></div>
-</div>
-
-<h2>📱 Short Videos</h2>
-<div class="row">
-<div class="card"><div class="thumb">▶</div><p>Short 1</p><small>1.2K views</small></div>
-<div class="card"><div class="thumb">▶</div><p>Short 2</p><small>980 views</small></div>
-<div class="card"><div class="thumb">▶</div><p>Short 3</p><small>2.4K views</small></div>
-<div class="card"><div class="thumb">▶</div><p>Short 4</p><small>New</small></div>
-</div>
-
-<h2>🎵 Music For You</h2>
-<div class="row">
-<div class="card wide"><div class="thumb">🎧</div><p>DKC Hits</p><small>Playlist</small></div>
-<div class="card wide"><div class="thumb">🎤</div><p>Live Sessions</p><small>Playlist</small></div>
-<div class="card wide"><div class="thumb">🔥</div><p>Afro Mix</p><small>Playlist</small></div>
-</div>
-
-<h2>🛒 Store</h2>
-<div class="row">
-<div class="card"><div class="thumb">⭐</div><p>Premium</p><small>$4.99</small></div>
-<div class="card"><div class="thumb">👑</div><p>Premium+</p><small>$9.99</small></div>
-</div>
-
+<header><div class="logo">DKC <span>GLOBAL TV</span></div><div class="live">● LIVE</div></header>
+<div class="ticker"><div id="ticker">🔴 Loading global news...</div></div>
+<input class="search" placeholder="🔍 Search DKC GLOBAL...">
+<video id="player" controls playsinline></video>
+<div id="title">DKC GLOBAL TV</div><div id="sub">Dan KC Global Networks • <span id="views">0</span> views</div>
+<div class="actions"><button onclick="shareApp()">↗ Share</button><button onclick="like()">❤️ <span id="likes">0</span></button><button id="followBtn" onclick="follow()">Follow</button></div>
+<h2>✨ For You</h2><div class="row" id="foryou"></div>
+<h2>🌍 Trending News - Auto Updated</h2><div id="news"><div class="news">Loading...</div></div>
+<h2>🔥 Trending Videos</h2><div class="row" id="trending"></div>
+<h2>📱 Shorts</h2><div class="row" id="shorts"></div>
+<h2 id="musicTitle">🎵 Music</h2><audio id="audio" controls></audio><div id="songs"></div>
+<h2>💬 Comments</h2><div class="box"><div id="comments"></div><input id="cname" placeholder="Your name"><textarea id="ctext" placeholder="Comment..."></textarea><button class="red" onclick="comment()">Post</button></div>
+<h2 id="uploadTitle">＋ Creator Upload</h2><div class="box"><input id="utitle" placeholder="Video title"><input id="ulink" placeholder="MP4 link"><button class="red" onclick="upload()">Publish</button></div>
+<h2>🛒 Premium</h2>
+<div class="news" onclick="location.href='https://wa.me/254724447791'"><strong>⭐ Premium $4.99 / 👑 Premium+ $9.99</strong><p>Tap to subscribe on WhatsApp</p></div>
+<footer>© 2026 DKC GLOBAL<br>About • Contact +254724447791 • Privacy Policy • Terms • DMCA</footer>
 <a class="wa" href="https://wa.me/254724447791">💬</a>
-<nav>
-<div><b>⌂</b>Home</div><div><b>📱</b>Shorts</div><div><b>＋</b>Create</div><div><b>🎵</b>Music</div><div><b>👤</b>Profile</div>
-</nav>
-</body></html>
+<nav><div><b>⌂</b>Home</div><div><b>📱</b>Shorts</div><div><b>＋</b>Create</div><div><b>🎵</b>Music</div><div><b>👤</b>Profile</div></nav>
+<script>
+let S=JSON.parse(localStorage.dkc||'{"views":0,"likes":0,"follow":0,"comments":[],"uploads":[]}');
+function save(){localStorage.dkc=JSON.stringify(S);views.textContent=S.views;likes.textContent=S.likes;}
+function shareApp(){navigator.share?navigator.share({title:'DKC GLOBAL TV',url:location.href}):alert(location.href);}
+function like(){S.likes++;

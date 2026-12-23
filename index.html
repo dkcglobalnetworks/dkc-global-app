@@ -370,4 +370,20 @@ nav,.bottom{font-size:10px!important}
 </style>
 <script>
 document.querySelector('.logo').innerHTML='<img src="IMG-20261223-WA0098.jpg"> DKC GLOBAL';
+</script><script>
+(function(){
+let L='IMG-20261223-WA0098.jpg';
+let f=document.querySelector("link[rel*='icon']")||document.createElement('link');
+f.rel='icon';f.href=L;document.head.appendChild(f);
+function fix(){
+document.querySelectorAll('*').forEach(e=>{
+if(e.children.length==0&&e.textContent.trim()=='DKC'){
+let s=getComputedStyle(e),w=e.offsetWidth||44,h=e.offsetHeight||44;
+e.textContent='';e.style.background='transparent';e.style.padding='0';e.style.overflow='hidden';
+e.innerHTML='<img src="'+L+'" style="width:'+w+'px;height:'+h+'px;border-radius:50%;object-fit:cover;display:block">';
+}});
+}
+fix();setInterval(fix,800);
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});
+})();
 </script>

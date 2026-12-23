@@ -1,16 +1,25 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DKC GLOBAL</title>
-<style>body{margin:0;font-family:Arial;background:#0f172a;color:#fff}header{padding:16px;background:#111827;font-size:22px;font-weight:bold}.sec{padding:16px}.card{background:#1e293b;border-radius:12px;padding:12px;margin-bottom:16px}iframe{width:100%;height:220px;border:0;border-radius:10px;background:#000;pointer-events:none}h2{margin:0 0 12px}h3{margin:10px 0 4px}</style></head>
-<body>
-<header>DKC GLOBAL</header>
-<div class="sec"><h2>For You</h2>
-<div class="card"><iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=aqz-KE-bpKQ&modestbranding=1&rel=0" allow="autoplay"></iframe><h3>Big Buck Bunny</h3></div>
-<div class="card"><iframe src="https://www.youtube.com/embed/eRsGy_F2cvQ?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=eRsGy_F2cvQ&modestbranding=1&rel=0" allow="autoplay"></iframe><h3>Sintel</h3></div>
-<div class="card"><iframe src="https://www.youtube.com/embed/R6MlUcmOul8?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=R6MlUcmOul8&modestbranding=1&rel=0" allow="autoplay"></iframe><h3>Tears of Steel</h3></div>
-</div>
-<div class="sec"><h2>Trending News</h2><div id="news">Loading news...</div></div>
-<script>
-fetch('https://api.rss2json.com/v1/api.json?rss_url=https://feeds.bbci.co.uk/news/world/rss.xml').then(r=>r.json()).then(d=>{document.getElementById('news').innerHTML=d.items.slice(0,5).map(i=>'<div class="card"><h3>'+i.title+'</h3></div>').join('')}).catch(()=>document.getElementById('news').innerText='News unavailable');
-</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff;padding-bottom:70px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;position:sticky;top:0;background:#0f0f0f;z-index:9}
+.logo{font-size:20px;font-weight:bold}.logo span{background:red;padding:2px 7px;border-radius:6px}.icons{font-size:20px;letter-spacing:14px}
+.chips{display:flex;gap:8px;overflow:auto;padding:8px 12px}.chip{background:#272727;padding:7px 12px;border-radius:8px;white-space:nowrap}.chip.on{background:#fff;color:#000}
+.card{margin:0 8px 20px}iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:12px;background:#000;pointer-events:none;display:block}
+.info{display:flex;gap:12px;padding:10px 4px}.ava{width:40px;height:40px;border-radius:50%;background:#2563eb;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0}
+h3{margin:0 0 4px;font-size:16px}p{margin:0;color:#aaa;font-size:13px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0f0f0f;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #272727;font-size:11px;text-align:center;z-index:9}.plus{font-size:24px;line-height:16px}
+@media (orientation:landscape){.card{margin:0 0 16px}iframe{width:100vw;height:calc(100vh - 60px);aspect-ratio:auto;border-radius:0}.top,.chips,.bottom{display:none}body{padding-bottom:0}}
+</style></head><body>
+<div class="top"><div class="logo"><span>▶</span> DKC GLOBAL</div><div class="icons">⌕ 🔔 👤</div></div>
+<div class="chips"><div class="chip on">All</div><div class="chip">Music</div><div class="chip">News</div><div class="chip">Live</div><div class="chip">Comedy</div><div class="chip">Sports</div></div>
+
+<div class="card"><iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=aqz-KE-bpKQ&rel=0" allow="autoplay"></iframe><div class="info"><div class="ava">D</div><div><h3>Big Buck Bunny - Full Movie</h3><p>DKC GLOBAL • 1.2M views • 2 days ago</p></div></div></div>
+
+<div class="card"><iframe src="https://www.youtube.com/embed/eRsGy_F2cvQ?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=eRsGy_F2cvQ&rel=0" allow="autoplay"></iframe><div class="info"><div class="ava">D</div><div><h3>Sintel - Fantasy Short Film</h3><p>DKC GLOBAL • 856K views • 5 hours ago</p></div></div></div>
+
+<div class="card"><iframe src="https://www.youtube.com/embed/R6MlUcmOul8?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=R6MlUcmOul8&rel=0" allow="autoplay"></iframe><div class="info"><div class="ava">D</div><div><h3>Tears of Steel - Sci-Fi Movie</h3><p>DKC GLOBAL • 2.4M views • 1 week ago</p></div></div></div>
+
+<div class="bottom"><div>⌂<br>Home</div><div>▶<br>Shorts</div><div class="plus">⊕</div><div>▣<br>Subs</div><div>👤<br>You</div></div>
 </body></html>

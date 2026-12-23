@@ -1,51 +1,31 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DKC GLOBAL TV</title>
-<style>
-body{font-family:Arial;background:#0b0b0f;color:#fff;margin:0;padding-bottom:80px}
-header{position:sticky;top:0;background:#0b0b0f;display:flex;justify-content:space-between;padding:14px 16px}
-.logo{font-size:23px;font-weight:900}.logo span{color:#e50914}.live{background:#e50914;padding:5px 10px;border-radius:6px;font-weight:bold}
-.ticker{background:#e50914;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold}.ticker div{display:inline-block;animation:m 50s linear infinite}
-@keyframes m{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
-.search{width:calc(100% - 32px);margin:14px 16px;padding:14px;border-radius:25px;border:0}
-video{width:100%;aspect-ratio:16/9;background:#000}#vtitle{padding:13px 16px 0;font-size:22px;font-weight:bold}#sub{padding:4px 16px;color:#aaa}
-.actions{display:flex;gap:8px;padding:12px 16px}.actions button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:bold}
-h2{margin:24px 16px 10px}.row{display:flex;gap:12px;overflow-x:auto;padding:0 16px}
-.card{min-width:155px}.thumb{height:205px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(160deg,#e50914,#111)}
-.card p{font-weight:bold}.card small{color:#aaa}
-.news,.song,.box{background:#17171f;margin:10px 16px;padding:16px;border-radius:14px}.news{border-left:5px solid #e50914}.news small{color:#f5c542;font-weight:bold}
-.song{display:flex;justify-content:space-between}.song b{color:#e50914;font-size:24px}audio{width:calc(100% - 32px);margin:10px 16px}
-input,textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:0;box-sizing:border-box}
-.red{background:#e50914;color:#fff;border:0;padding:14px;width:100%;border-radius:10px;font-weight:bold}
-footer{padding:25px;color:#aaa;text-align:center}
-nav{position:fixed;bottom:0;left:0;right:0;background:#15151c;display:flex;justify-content:space-around;padding:10px 0;font-size:12px;text-align:center}nav b{color:#e50914;font-size:20px;display:block}
-.wa{position:fixed;right:16px;bottom:100px;background:#25D366;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;text-decoration:none}
-</style></head><body>
-<header><div class="logo">DKC <span>GLOBAL TV</span></div><div class="live">● LIVE</div></header>
-<div class="ticker"><div id="ticker">🔴 DKC GLOBAL TV • Live News • Music • Videos • Shorts •</div></div>
-<input class="search" placeholder="🔍 Search DKC GLOBAL...">
-<video id="player" controls playsinline></video>
-<div id="vtitle">DKC GLOBAL TV</div><div id="sub">Dan KC Global Networks • <span id="views">0</span> views</div>
-<div class="actions"><button onclick="shareApp()">↗ Share</button><button onclick="like()">❤️ <span id="likes">0</span></button><button id="followBtn" onclick="follow()">Follow</button></div>
-<h2>✨ For You</h2><div class="row" id="foryou"></div>
-<h2>🌍 Trending News - Auto Updated</h2><div id="news"><div class="news">Loading news...</div></div>
-<h2>🔥 Trending Videos</h2><div class="row" id="trending"></div>
-<h2>📱 Shorts</h2><div class="row" id="shorts"></div>
-<h2>🎵 Music</h2><audio id="audio" controls></audio><div id="songs"></div>
-<h2>💬 Comments</h2><div class="box"><div id="comments"></div><input id="cname" placeholder="Your name"><textarea id="ctext" placeholder="Comment..."></textarea><button class="red" onclick="comment()">Post</button></div>
-<h2>＋ Creator Upload</h2><div class="box"><input id="utitle" placeholder="Video title"><input id="ulink" placeholder="MP4 link"><button class="red" onclick="upload()">Publish</button></div>
-<h2>🛒 Premium</h2>
-<div class="news" onclick="location.href='https://wa.me/254724447791'"><strong>⭐ Premium $4.99 / 👑 Premium+ $9.99</strong><p>Tap to subscribe</p></div>
-<footer>© 2026 DKC GLOBAL<br>About • Contact +254724447791 • Privacy • Terms • DMCA</footer>
-<a class="wa" href="https://wa.me/254724447791">💬</a>
-<nav><div><b>⌂</b>Home</div><div><b>📱</b>Shorts</div><div><b>＋</b>Create</div><div><b>🎵</b>Music</div><div><b>👤</b>Profile</div></nav>
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DKC GLOBAL</title>
+<style>body{margin:0;font-family:Arial;background:#0f172a;color:#fff}header{padding:16px;background:#111827;font-size:22px;font-weight:bold}.sec{padding:16px}.card{background:#1e293b;border-radius:12px;padding:12px;margin-bottom:16px}video{width:100%;border-radius:10px;background:#000}h2{margin:0 0 12px}h3{margin:10px 0 4px}p{color:#cbd5e1}</style></head>
+<body>
+<header>DKC GLOBAL</header>
+<div class="sec"><h2>For You</h2>
+
+<div class="card">
+<video controls playsinline poster="https://picsum.photos/seed/bunny/640/360" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"></video>
+<h3>Big Buck Bunny</h3><p>Tap play on the video</p>
+</div>
+
+<div class="card">
+<video controls playsinline poster="https://picsum.photos/seed/sintel/640/360" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"></video>
+<h3>Sintel</h3><p>Tap play on the video</p>
+</div>
+
+<div class="card">
+<video controls playsinline poster="https://picsum.photos/seed/tears/640/360" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"></video>
+<h3>Tears of Steel</h3><p>Tap play on the video</p>
+</div>
+
+</div>
+<div class="sec"><h2>Trending News</h2><div id="news">Loading news...</div></div>
 <script>
-var S={views:0,likes:0,follow:0,comments:[],uploads:[]};
-try{var old=JSON.parse(localStorage.getItem('dkc2'));if(old)S=old;}catch(e){}
-function save(){try{localStorage.setItem('dkc2',JSON.stringify(S));}catch(e){}document.getElementById('views').textContent=S.views;document.getElementById('likes').textContent=S.likes;}
-function shareApp(){if(navigator.share)navigator.share({title:'DKC GLOBAL TV',url:location.href});else alert(location.href);}
-function like(){S.likes++;save();}
-function follow(){S.follow=S.follow?0:1;document.getElementById('followBtn').textContent=S.follow?'Following ✓':'Follow';save();}
-function comment(){var t=document.getElementById('ctext').value;if(!t)return;S.comments.unshift(t);document.getElementById('ctext').value='';save();renderComments();}
-function renderComments(){document.getElementById('comments').innerHTML=S.comments.map(function(c){return '<p>'+c+'</p>';}).join('')||'Be first to comment';}
-function upload(){S.uploads.unshift([document.getElementById('utitle').value
+fetch('https://api.rss2json.com/v1/api.json?rss_url=https://feeds.bbci.co.uk/news/world/rss.xml')
+.then(r=>r.json()).then(d=>{document.getElementById('news').innerHTML=d.items.slice(0,5).map(i=>'<div class="card"><h3>'+i.title+'</h3></div>').join('')})
+.catch(()=>document.getElementById('news').innerText='News unavailable');
+</script>
+</body></html>
